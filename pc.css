@@ -47,6 +47,7 @@ img {
 .menu nav {
     display: flex;
     gap: clamp(15px, 10vw, 150px);
+    /* AI 사용: 화면 크기에 따라 메뉴 간격을 유동적으로 조절 */
     align-items: center;
     justify-content: center;
     position: absolute;
@@ -254,10 +255,12 @@ img {
     width: 100%;
     height: 480px;
     overflow-x: auto;
+    /* AI 사용: 멤버 카드 영역을 가로로 스크롤 */
     overflow-y: hidden;
     padding: 0;
     box-sizing: border-box;
     scrollbar-width: none;
+    /* AI 사용: 가로 스크롤 바를 화면에서 숨김 */
 }
 
 .member_view::-webkit-scrollbar {
@@ -294,6 +297,7 @@ img {
     height: auto;
     display: block;
     object-fit: contain;
+    /* AI 사용: 이미지 전체가 잘리지 않도록 비율 유지 */
 }
 
 .member_detail {
@@ -376,68 +380,192 @@ img {
 }
 
 /* album */
+
+/* 전체 영역 */
 .album {
+    width: 100%;
     margin: 300px 0;
     box-sizing: border-box;
     background-color: #fff;
 }
 
+/* 제목 및 정렬 */
 .album_head {
     display: flex;
     align-items: center;
-    gap: 45px;
+    gap: 80px;
     margin: 200px 140px 70px;
 }
 
-.album_head h2,
-.media_head h2 {
+.album_head h2 {
     color: #0145D8;
     font-size: 36px;
     font-weight: 700;
-    margin-left: 160px;
+    margin: 0 0 0 160px;
+    padding: 0;
 }
 
 .album_sort {
+    width: 250px;
     display: flex;
     align-items: center;
-    gap: 130px;
+    justify-content: space-between;
     font-size: 22px;
     font-weight: 400;
     padding-bottom: 5px;
     border-bottom: 2px solid #000;
 }
 
-.album_view {
+.album_select {
+    width: 200px;
+    padding: 0;
+    font-family: Pretendard, sans-serif;
+    font-size: 22px;
+    color: #000;
+    text-align: right;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+/* 앨범 전체 영역 */
+.album .album_view {
     width: 100%;
     overflow: hidden;
 }
 
-.album_list {
+/* 앨범 목록 */
+.album .album_list {
     width: max-content;
     display: flex;
     flex-direction: column;
     gap: 20px;
+    transition: transform 0.1s linear;
 }
 
-.album_row {
+/* 앨범 한 줄 */
+.album .album_row {
     display: flex;
     align-items: center;
     gap: 20px;
     width: max-content;
 }
 
-.album_card {
+
+/* 앨범 카드 */
+.album .album_card {
     width: 310px;
     height: 310px;
     flex: 0 0 310px;
+    position: relative;
+    overflow: visible;
+    cursor: pointer;
+    transition: flex-basis 0.5s ease;
 }
 
-.album_card img {
+/* 활성화된 카드 - 오른쪽으로 확장 */
+.album .album_card:hover {
+    flex-basis: 400px;
+    z-index: 5;
+}
+
+/* CD */
+/* AI 사용: HTML에 CD 이미지를 반복 입력하지 않고 가상 요소로 CD 생성 */
+.album .album_card::before {
+    content: "";
+    width: 280px;
+    height: 280px;
+    position: absolute;
+    top: 15px;
+    left: 120px;
+    background-image: url("img/album CD.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 앨범 커버 */
+.album .album_cover {
+    width: 310px;
+    height: 310px;
+    position: relative;
+    z-index: 2;
+}
+
+/* 앨범 이미지 */
+.album .album_cover img {
     width: 100%;
     height: 100%;
     display: block;
     object-fit: contain;
+    /* AI 사용: 이미지 전체가 잘리지 않도록 비율 유지 */
 }
+
+/* 그라데이션 */
+/* AI 사용: 가상 요소로 앨범 커버 위에 그라데이션을 별도 생성 */
+.album .album_cover::before {
+    content: "";
+    width: 100%;
+    height: 55%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(0deg,
+            rgba(1, 69, 216, 1) 0%,
+            rgba(1, 69, 216, 0.7) 45%,
+            rgba(1, 69, 216, 0) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 앨범명과 설명 */
+/* AI 사용: data-subtitle, data-title 값을 CSS에서 읽어 제목을 표시 */
+.album .album_cover::after {
+    content: attr(data-subtitle) "\A" attr(data-title);
+    white-space: pre-line;
+    position: absolute;
+    bottom: 10px;
+    left: 15px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* 호버 시 정보 표시 */
+.album .album_card:hover .album_cover::before,
+.album .album_card:hover .album_cover::after {
+    opacity: 1;
+}
+
+/* CD 등장 및 회전 */
+.album .album_card:hover::before {
+    opacity: 1;
+    animation: album_cd_rotate 2s linear infinite;
+    /* 수업 10주차 애니메이션 문법을 앨범 CD 회전에 적용 */
+}
+
+/* CD 제자리 회전 */
+@keyframes album_cd_rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 
 /* media */
 .media {
@@ -467,7 +595,7 @@ img {
 }
 
 .media_buttons button {
-    padding: 12px 26px;
+    padding: 10px 18px;
     font-family: Pretendard, sans-serif;
     font-size: 18px;
     font-weight: 500;
@@ -478,7 +606,974 @@ img {
     cursor: pointer;
 }
 
+/* 선택된 버튼 */
+.media_buttons button.active {
+    color: #fff;
+    background-color: #0145D8;
+}
+
+/* 마우스 호버 */
 .media_buttons button:hover {
     color: #fff;
     background-color: #0145D8;
+}
+
+/* 영상 영역 */
+.media_view {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* 영상 한 줄 */
+.media_row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: max-content;
+    margin-bottom: 10px;
+    transition: transform 0.1s linear;
+}
+
+/* 두 번째 줄 */
+.media_row:nth-child(2) {
+    margin-left: 0;
+}
+
+/* 영상 카드 */
+.media_card {
+    width: calc((100vw - 30px) / 4);
+    flex: 0 0 calc((100vw - 30px) / 4);
+    aspect-ratio: 16 / 9;
+    /* AI 사용: 영상 썸네일 비율을 일정하게 유지 */
+    display: block;
+    overflow: hidden;
+}
+
+/* 영상 썸네일 */
+.media_card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    /* AI 사용: 썸네일 영역을 채우면서 이미지 비율 유지 */
+}
+
+/* 원본 영상 목록 숨기기 */
+.media_source {
+    display: none;
+}
+
+/* footer */
+.footer {
+    width: 100%;
+    padding: 20px 35px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+}
+
+.copyright {
+    color: #0145D8;
+    font-size: 15px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.sns {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.sns a {
+    width: 25px;
+    height: 25px;
+    display: block;
+}
+
+.sns img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    /* AI 사용: 이미지 전체가 잘리지 않도록 비율 유지 */
+}
+
+/* 섹션별 최종 간격 재지정: 앞에서 설정한 기본값을 덮어쓰는 최종 레이아웃 값 */
+
+/* about */
+.about {
+    padding: 160px 300px;
+    margin: 0;
+}
+
+.about_title {
+    margin-bottom: 70px;
+}
+
+/* members */
+.members {
+    padding: 160px 0;
+    margin: 0;
+}
+
+.members>h2 {
+    margin: 0 0 70px;
+}
+
+/* album */
+.album {
+    padding: 160px 0;
+    margin: 0;
+}
+
+.album_head {
+    margin: 0 140px 70px;
+}
+
+/* media */
+.media {
+    padding: 160px 0;
+    margin: 0;
+}
+
+.media_head h2 {
+    margin: 0 0 70px;
+}
+
+/* animation */
+
+/* 인트로 */
+.intro {
+    position: relative;
+    overflow: hidden;
+}
+
+/* 인트로 그라데이션 */
+.intro::before {
+    content: "";
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.8s ease;
+    /* 수업 10주차 transition 활용 */
+}
+
+/* 인트로 글자 */
+.intro_text {
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(60px);
+    /* 수업 10주차 transform 활용 */
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* 인트로 활성화 */
+.intro.show::before {
+    opacity: 1;
+}
+
+.intro.show .intro_text {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* about */
+
+/* 등장 전 */
+.about_content {
+    opacity: 0;
+    transform: translateY(60px);
+    /* 수업 10주차 transform 활용 */
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* 등장 */
+.about_content.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.visual {
+    width: 100%;
+    display: flex;
+}
+
+.visual .tws,
+.visual .twimi {
+    width: 100%;
+}
+
+.visual picture {
+    width: 100%;
+    display: block;
+}
+
+.visual picture img {
+    width: 100%;
+    display: block;
+}
+
+/* mobile */
+
+@media screen and (max-width: 768px) {
+
+    html {
+        font-size: 14px;
+    }
+
+    body {
+        width: 100%;
+        margin: 0;
+        overflow-x: hidden;
+    }
+
+    main {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    main section {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+
+    /* menu */
+
+    .menu {
+        width: 100%;
+        padding: 5vw 7%;
+        font-size: 1rem;
+    }
+
+    .logo {
+        width: 18vw;
+    }
+
+    .symbol {
+        width: 12vw;
+    }
+
+    .menu nav {
+        display: none;
+    }
+
+    .lang {
+        width: 14vw;
+        font-size: 0.85rem;
+    }
+
+    .lang_top,
+    .lang_line {
+        width: 100%;
+    }
+
+    .gradient {
+        height: 35vw;
+    }
+
+
+    /* visual */
+
+    .visual {
+        width: 100%;
+        display: flex;
+    }
+
+    .visual img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+
+    /* intro */
+
+    .intro {
+        width: 100%;
+        height: 55vw;
+        padding: 5vw;
+        box-sizing: border-box;
+    }
+
+    .intro_text h2 {
+        font-size: 1.4rem;
+    }
+
+    .intro_text p {
+        font-size: 1rem;
+    }
+
+
+    /* about */
+
+    .about {
+        width: 100%;
+        padding: 18vw 7%;
+    }
+
+    .about_title {
+        gap: 2vw;
+        margin-bottom: 6vw;
+    }
+
+    .about_title h2,
+    .about_text h2 {
+        font-size: 1.7rem;
+    }
+
+    .about_logo {
+        width: 18vw;
+    }
+
+    .about_content {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 7vw;
+    }
+
+    .about_img,
+    .about_text {
+        width: 100%;
+    }
+
+    .about_img>img {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin-bottom: 3vw;
+    }
+
+    .about_text h2 {
+        margin-bottom: 4vw;
+    }
+
+    .about_info {
+        margin-bottom: 8vw;
+    }
+
+    .about_info p {
+        font-size: 0.9rem;
+        padding: 2vw 1vw;
+    }
+
+    .about_desc p {
+        font-size: 0.9rem;
+        line-height: 1.8;
+        margin-bottom: 4vw;
+    }
+
+    .about_sticker_1 {
+        width: 20vw;
+        top: -2vw;
+        right: 15vw;
+    }
+
+    .about_sticker_2 {
+        width: 22vw;
+        top: 10vw;
+        right: 0;
+    }
+
+    .about_sticker_3 {
+        width: 30vw;
+        bottom: -5vw;
+        left: -5vw;
+    }
+
+
+    /* members */
+
+    .members {
+        width: 100%;
+        padding: 18vw 0;
+    }
+
+    .members>h2 {
+        font-size: 1.7rem;
+        margin: 0 7% 7vw;
+        padding: 0;
+    }
+
+    .member_view {
+        width: 100%;
+        height: auto;
+        overflow-x: auto;
+        /* AI 사용: 멤버 카드 영역을 가로로 스크롤 */
+        overflow-y: hidden;
+    }
+
+    .member_track {
+        gap: 2px;
+        align-items: flex-start;
+    }
+
+    .member_card {
+        width: 30vw;
+        flex: 0 0 30vw;
+    }
+
+    .member_photo {
+        width: 100%;
+    }
+
+    .member_photo img {
+        width: 100%;
+        height: auto;
+    }
+
+    .member_card.active {
+        flex: 0 0 85vw;
+        height: 65vw;
+        padding: 3vw;
+    }
+
+    .member_card.active .member_photo {
+        width: 48%;
+        height: 100%;
+    }
+
+    .member_card.active .member_photo img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .member_card.active .member_detail {
+        margin-left: 3vw;
+        margin-right: 1vw;
+    }
+
+    .member_logo {
+        font-size: 0.8rem;
+    }
+
+    .member_info h3 {
+        font-size: 1.4rem;
+    }
+
+    .member_data p,
+    .member_data span {
+        font-size: 0.75rem;
+    }
+
+
+    /* album */
+
+    .album {
+        width: 100%;
+        margin: 0;
+        padding: 18vw 0;
+        overflow: hidden;
+    }
+
+    .album_head {
+        width: 86%;
+        margin: 0 auto 8vw;
+        display: flex;
+        align-items: center;
+        gap: 5vw;
+    }
+
+    .album_head h2 {
+        font-size: 1.7rem;
+        margin: 0;
+    }
+
+    .album_sort {
+        flex: 1;
+        gap: 3vw;
+        font-size: 0.95rem;
+        justify-content: space-between;
+    }
+
+    .album_view {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .album_list {
+        gap: 3vw;
+    }
+
+    .album_row {
+        width: max-content;
+        gap: 3vw;
+    }
+
+    .album_card {
+        width: 42vw;
+        height: 42vw;
+        flex: 0 0 42vw;
+    }
+
+    .album_card img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        /* AI 사용: 이미지 전체가 잘리지 않도록 비율 유지 */
+    }
+
+
+    /* media */
+
+    .media {
+        width: 100%;
+        padding: 18vw 0;
+    }
+
+    .media_head h2 {
+        font-size: 1.7rem;
+        margin: 0 0 7vw;
+        padding: 0 7%;
+    }
+
+    .media_buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2vw;
+        padding: 0 7%;
+        margin-bottom: 5vw;
+    }
+
+    .media_buttons button {
+        padding: 2vw 3vw;
+        font-size: 0.8rem;
+    }
+
+}
+
+/* tablet and middle screen */
+
+@media screen and (min-width: 769px) and (max-width: 1100px) {
+
+    /* menu */
+
+    .menu {
+        padding: 3vw 6%;
+        gap: 3vw;
+        font-size: 1.6vw;
+    }
+
+    .menu .logo {
+        width: 9vw;
+        flex-shrink: 0;
+    }
+
+    .menu .symbol {
+        width: 5vw;
+        flex-shrink: 0;
+    }
+
+    .menu nav {
+        gap: 8vw;
+    }
+
+    .lang {
+        width: 6vw;
+        font-size: 1.5vw;
+        flex-shrink: 0;
+    }
+
+    .lang_top,
+    .lang_line {
+        width: 100%;
+    }
+
+
+    /* about */
+
+    .about {
+        padding: 7vw 8%;
+    }
+
+    .about_content {
+        gap: 3%;
+    }
+
+    .about_img,
+    .about_text {
+        width: 50%;
+    }
+
+    .about_text h2 {
+        font-size: 2.5vw;
+    }
+
+    .about_info p {
+        font-size: 1.5vw;
+    }
+
+    .about_desc p {
+        font-size: 1.45vw;
+        line-height: 1.7;
+    }
+
+    .about_info {
+        margin-bottom: 4vw;
+    }
+
+    .about_sticker_1 {
+        width: 8vw;
+        right: 8vw;
+    }
+
+    .about_sticker_2 {
+        width: 9vw;
+        top: 8vw;
+        right: 0;
+    }
+
+    .about_sticker_3 {
+        width: 13vw;
+        left: -4vw;
+    }
+
+
+    /* members */
+
+    .member_card.active {
+        flex: 0 0 65vw;
+        height: 38vw;
+    }
+
+    .member_info h3 {
+        font-size: 2.5vw;
+    }
+
+    .member_data p,
+    .member_data span {
+        font-size: 1.4vw;
+    }
+
+
+    /* album */
+
+    .album_head {
+        margin-left: 8%;
+        margin-right: 8%;
+    }
+
+    .album_card {
+        width: 24vw;
+        height: 24vw;
+        flex: 0 0 24vw;
+    }
+
+
+    /* media */
+
+    .media_head h2 {
+        padding: 0 8%;
+    }
+
+    .media_buttons {
+        padding: 0 8%;
+        gap: 1.2vw;
+    }
+
+    .media_buttons button {
+        padding: 1vw 1.5vw;
+        font-size: 1.4vw;
+    }
+
+}
+
+/* 모바일 최종 보정: 위의 모바일 기본값 중 필요한 항목을 다시 덮어씀 */
+
+@media screen and (max-width: 768px) {
+
+    /* menu */
+
+    .menu {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 3vw;
+        padding: 4vw 2%;
+    }
+
+    .menu .logo {
+        width: 16vw;
+        flex-shrink: 0;
+    }
+
+    .menu .symbol {
+        width: 10vw;
+        flex-shrink: 0;
+    }
+
+    .menu nav {
+        display: none;
+    }
+
+    .lang {
+        width: 12vw;
+        flex-shrink: 0;
+        margin-left: auto;
+        font-size: 3vw;
+    }
+
+    .lang_top,
+    .lang_line {
+        width: 100%;
+    }
+
+
+    /* about */
+
+    .about {
+        padding: 15vw 7%;
+    }
+
+    .about_content {
+        gap: 6vw;
+    }
+
+    .about_text {
+        width: 100%;
+    }
+
+    .about_text h2 {
+        font-size: 5vw;
+    }
+
+    .about_info p {
+        font-size: 3.2vw;
+        line-height: 1.5;
+    }
+
+    .about_desc p {
+        font-size: 3.2vw;
+        line-height: 1.8;
+    }
+
+    .about_info {
+        margin-bottom: 8vw;
+    }
+
+    .about_sticker_1 {
+        width: 15vw;
+        top: -3vw;
+        right: 17vw;
+    }
+
+    .about_sticker_2 {
+        width: 17vw;
+        top: 10vw;
+        right: 0;
+    }
+
+    .about_sticker_3 {
+        width: 25vw;
+        left: -4vw;
+        bottom: -3vw;
+    }
+
+
+    /* members */
+
+    .member_card.active {
+        flex: 0 0 72vw;
+        height: 40vw;
+        padding: 2vw;
+    }
+
+    .member_card.active .member_photo {
+        width: 50%;
+    }
+
+    .member_card.active .member_detail {
+        margin-left: 2vw;
+        margin-right: 1vw;
+        align-items: center;
+    }
+
+
+    .member_info h3 {
+        font-size: 3.5vw;
+    }
+
+    .member_logo {
+        font-size: 2.5vw;
+    }
+
+    .member_data p,
+    .member_data span {
+        font-size: 1.5vw;
+        padding: 0.5vw 0;
+        font-weight: 300;
+    }
+
+
+    /* media */
+
+    .media_buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2vw;
+        padding: 0 7%;
+    }
+
+    .media_buttons button {
+        padding: 2vw 3vw;
+        font-size: 3vw;
+        white-space: nowrap;
+    }
+
+}
+
+/* 중간 화면 최종 보정: 태블릿 구간에서 메뉴와 About 배치를 다시 지정 */
+
+@media screen and (min-width: 769px) and (max-width: 1100px) {
+
+    /* menu */
+
+    .menu {
+        padding: 30px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .menu .logo {
+        width: 90px;
+        flex-shrink: 0;
+    }
+
+    .menu .symbol {
+        width: 55px;
+        flex-shrink: 0;
+    }
+
+    .menu nav {
+        display: none;
+    }
+
+    .lang {
+        width: 65px;
+        flex-shrink: 0;
+        margin-left: auto;
+    }
+
+    .lang_top,
+    .lang_line {
+        width: 100%;
+    }
+
+
+    /* about */
+
+    .about {
+        padding: 80px 12%;
+    }
+
+    .about_content {
+        display: flex;
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .about_img,
+    .about_text {
+        width: 100%;
+    }
+
+    .about_img {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .about_img>img {
+        width: 100%;
+        height: auto;
+    }
+
+    .about_text h2 {
+        font-size: 28px;
+    }
+
+    .about_info {
+        margin-bottom: 35px;
+    }
+
+    .about_info p {
+        font-size: 17px;
+    }
+
+    .about_desc p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    /* 스티커 위치 */
+    .about_sticker_1 {
+        width: 85px;
+        top: -5px;
+        right: 100px;
+    }
+
+    .about_sticker_2 {
+        width: 95px;
+        top: 70px;
+        right: 0;
+    }
+
+    .about_sticker_3 {
+        width: 130px;
+        left: -30px;
+        bottom: -15px;
+    }
+
+}
+
+@media screen and (max-width: 768px) {
+
+    .about_content {
+        display: flex;
+        flex-direction: column;
+        gap: 7vw;
+    }
+
+    .about_img,
+    .about_text {
+        width: 100%;
+    }
+
+    .about_img {
+        display: flex;
+        flex-direction: column;
+        gap: 3vw;
+    }
+
+    .about_img>img {
+        width: 100%;
+        height: auto;
+    }
+
+}
+
+@media screen and (max-width: 768px) {
+    .visual .tws {
+        width: 100%;
+    }
+
+    .visual .tws img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
 }

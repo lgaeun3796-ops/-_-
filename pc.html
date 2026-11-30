@@ -17,7 +17,7 @@
 
             <div class="gradient"></div>
 
-            
+
             <div class="menu">
 
                 <div class="logo">
@@ -30,7 +30,7 @@
                     <a href="#album">album</a>
                     <a href="#media">media</a>
 
-                    
+
                     <div class="lang">
                         <div class="lang_top">
                             <span>∨</span>
@@ -48,20 +48,21 @@
 
             </div>
 
-            
+
             <div class="visual">
                 <div class="tws">
-                    <img src="img/main TWS_PC.png">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="img/main TWS_MO.png">
+                        <img src="img/main TWS_PC.png" alt="TWS 메인 이미지">
+                    </picture>
                 </div>
 
-                <div class="twimi">
-                    <img src="img/main Twimi_PC.png">
-                </div>
             </div>
+
 
         </section>
 
-        
+
         <section class="intro">
             <div class="intro_text">
                 <h2>TWENTY FOUR SEVEN WITH US!</h2>
@@ -69,7 +70,7 @@
             </div>
         </section>
 
-        
+
         <!-- about -->
         <section class="about" id="about">
 
@@ -82,7 +83,7 @@
 
             <div class="about_content">
 
-                
+
                 <div class="about_img">
                     <img src="img/about TWS(1).png">
                     <img src="img/about TWS(2).png">
@@ -92,7 +93,7 @@
                     </div>
                 </div>
 
-                
+
                 <div class="about_text">
 
                     <h2>int</h2>
@@ -133,19 +134,19 @@
             </div>
 
         </section>
-        
+
         <!-- members -->
         <section class="members" id="members">
 
-            
+
             <h2>members</h2>
 
-            
+
             <div class="member_view">
 
                 <div class="member_track">
 
-                    
+
                     <div class="member_card">
                         <div class="member_photo">
                             <img src="img/member 신유.png" alt="신유">
@@ -164,7 +165,7 @@
                         </div>
                     </div>
 
-                    
+
                     <div class="member_card">
                         <div class="member_photo">
                             <img src="img/member 도훈.png" alt="도훈">
@@ -189,7 +190,7 @@
                         </div>
                     </div>
 
-                    
+
                     <div class="member_card">
                         <div class="member_photo">
                             <img src="img/member 영재.png" alt="영재">
@@ -208,7 +209,7 @@
                         </div>
                     </div>
 
-                    
+
                     <div class="member_card">
                         <div class="member_photo">
                             <img src="img/member 지훈.png" alt="지훈">
@@ -227,7 +228,7 @@
                         </div>
                     </div>
 
-                    
+
                     <div class="member_card">
                         <div class="member_photo">
                             <img src="img/member 한진.png" alt="한진">
@@ -246,7 +247,7 @@
                         </div>
                     </div>
 
-                    
+
                     <div class="member_card">
                         <div class="member_photo">
                             <img src="img/member 경민.png" alt="경민">
@@ -270,98 +271,155 @@
 
         </section>
 
-        
+
 
         <!-- album -->
-        <section class="album" id="album">
+        <section class="album">
 
-            
+            <!-- 제목 및 정렬 -->
             <div class="album_head">
+
                 <h2>album</h2>
 
                 <div class="album_sort">
+
                     <span>정렬</span>
-                    <span>∨ 오래된순</span>
+
+                    <select class="album_select">
+                        <option value="newest">최신순</option>
+                        <option value="oldest">오래된 순</option>
+                        <option value="popular">인기순</option>
+                    </select>
+
                 </div>
 
             </div>
 
-            
+
+            <!-- 앨범 목록 -->
             <div class="album_view">
 
-                
                 <div class="album_list">
 
-                    
+                    <!-- 첫 번째 줄 -->
                     <div class="album_row">
 
-                        <div class="album_card">
-                            <img src="img/album(1).png" alt="앨범 1">
+                        <div class="album_card" data-date="2026-01-15" data-popularity="95">
+                            <div class="album_cover" data-subtitle="The 2nd Single" data-title="TO US">
+                                <img src="img/album(1).png" alt="앨범 1">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 1.mp3"></audio>
                         </div>
 
-                        <div class="album_card">
-                            <img src="img/album(2).jpg" alt="앨범 2">
+                        <div class="album_card" data-date="2025-11-20" data-popularity="80">
+                            <div class="album_cover" data-subtitle="1st Mini Album" data-title="SPARKLING BLUE">
+                                <img src="img/album(2).jpg" alt="앨범 2">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 2.mp3"></audio>
                         </div>
 
-                        <div class="album_card">
-                            <img src="img/album(3).jpg" alt="앨범 3">
+                        <div class="album_card" data-date="2025-08-10" data-popularity="70">
+                            <div class="album_cover" data-subtitle="2nd Mini Album" data-title="SUMMER BEAT!">
+                                <img src="img/album(3).jpg" alt="앨범 3">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 3.mp3"></audio>
                         </div>
 
-                        <div class="album_card">
-                            <img src="img/album(4).jpg" alt="앨범 4">
+                        <div class="album_card" data-date="2025-05-01" data-popularity="100">
+                            <div class="album_cover" data-subtitle="Digital Single" data-title="첫 만남은 계획대로 되지 않아">
+                                <img src="img/album(4).jpg" alt="앨범 4">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 4.mp3"></audio>
                         </div>
 
-                        <div class="album_card">
-                            <img src="img/album(5).png" alt="앨범 5">
+                        <div class="album_card" data-date="2025-02-14" data-popularity="60">
+                            <div class="album_cover" data-subtitle="1st Single" data-title="LAST BELL">
+                                <img src="img/album(5).png" alt="앨범 5">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 5.mp3"></audio>
                         </div>
 
-                        <div class="album_card">
-                            <img src="img/album(6).jpg" alt="앨범 6">
+                        <div class="album_card" data-date="2024-10-01" data-popularity="85">
+                            <div class="album_cover" data-subtitle="2nd Single" data-title="TRY WITH US">
+                                <img src="img/album(6).jpg" alt="앨범 6">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 6.mp3"></audio>
                         </div>
 
-                        <div class="album_card">
-                            <img src="img/album(7).jpg" alt="앨범 7">
+                        <div class="album_card" data-date="2024-06-01" data-popularity="50">
+                            <div class="album_cover" data-subtitle="Special Album" data-title="OUR MEMORIES">
+                                <img src="img/album(7).jpg" alt="앨범 7">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 7.mp3"></audio>
                         </div>
 
-                        <div class="album_card">
-                            <img src="img/album(8).jpg" alt="앨범 8">
+                        <div class="album_card" data-date="2024-01-22" data-popularity="90">
+                            <div class="album_cover" data-subtitle="1st Mini Album" data-title="UPTOWN GIRL">
+                                <img src="img/album(8).jpg" alt="앨범 8">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 8.mp3"></audio>
                         </div>
 
                     </div>
 
-                    
+
+                    <!-- 두 번째 줄 -->
                     <div class="album_row">
 
-                        <div class="album_card">
-                            <img src="img/album(9).jpg" alt="앨범 9">
+                        <div class="album_card" data-date="2023-12-01" data-popularity="75">
+                            <div class="album_cover" data-subtitle="Digital Single" data-title="SHINY BLUE">
+                                <img src="img/album(9).jpg" alt="앨범 9">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 9.mp3"></audio>
                         </div>
 
-                        <div class="album_card">
-                            <img src="img/album(10).jpg" alt="앨범 10">
+                        <div class="album_card" data-date="2023-09-01" data-popularity="65">
+                            <div class="album_cover" data-subtitle="Special Album" data-title="SUMMER BEAT!">
+                                <img src="img/album(10).jpg" alt="앨범 10">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 10.mp3"></audio>
                         </div>
 
-                        <div class="album_card">
-                            <img src="img/album(11).jpg" alt="앨범 11">
+                        <div class="album_card" data-date="2023-06-01" data-popularity="55">
+                            <div class="album_cover" data-subtitle="1st Mini Album" data-title="SPARKLING BLUE">
+                                <img src="img/album(11).jpg" alt="앨범 11">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 11.mp3"></audio>
                         </div>
 
-                        <div class="album_card">
-                            <img src="img/album(12).jpg" alt="앨범 12">
+                        <div class="album_card" data-date="2023-03-01" data-popularity="45">
+                            <div class="album_cover" data-subtitle="Digital Single" data-title="HEY! HEY!">
+                                <img src="img/album(12).jpg" alt="앨범 12">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 12.mp3"></audio>
                         </div>
 
-                        <div class="album_card">
-                            <img src="img/album(13).jpg" alt="앨범 13">
+                        <div class="album_card" data-date="2022-12-01" data-popularity="40">
+                            <div class="album_cover" data-subtitle="Special Album" data-title="OUR MEMORIES">
+                                <img src="img/album(13).jpg" alt="앨범 13">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 13.mp3"></audio>
                         </div>
 
-                        <div class="album_card">
-                            <img src="img/album(14).jpg" alt="앨범 14">
+                        <div class="album_card" data-date="2022-09-01" data-popularity="35">
+                            <div class="album_cover" data-subtitle="Digital Single" data-title="BFF">
+                                <img src="img/album(14).jpg" alt="앨범 14">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 14.mp3"></audio>
                         </div>
 
-                        <div class="album_card">
-                            <img src="img/album(15).jpg" alt="앨범 15">
+                        <div class="album_card" data-date="2022-06-01" data-popularity="30">
+                            <div class="album_cover" data-subtitle="Special Album" data-title="TWS">
+                                <img src="img/album(15).jpg" alt="앨범 15">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 15.mp3"></audio>
                         </div>
 
-                        <div class="album_card">
-                            <img src="img/album(16).png" alt="앨범 16">
+                        <div class="album_card" data-date="2022-01-01" data-popularity="25">
+                            <div class="album_cover" data-subtitle="Digital Single" data-title="LAST">
+                                <img src="img/album(16).png" alt="앨범 16">
+                            </div>
+                            <audio class="album_audio" src="audio/노래 16.mp3"></audio>
                         </div>
 
                     </div>
@@ -371,23 +429,152 @@
             </div>
 
         </section>
+
 
         <!-- media -->
         <section class="media" id="media">
 
-            
             <div class="media_head">
                 <h2>media</h2>
 
                 <div class="media_buttons">
-                    <button>전체</button>
-                    <button>뮤직비디오</button>
-                    <button>자체 콘텐츠</button>
-                    <button>외부 프로그램</button>
+                    <button class="active" data-filter="all">전체</button>
+                    <button data-filter="music">뮤직비디오</button>
+                    <button data-filter="contents">자체 콘텐츠</button>
+                    <button data-filter="program">외부 프로그램</button>
                 </div>
             </div>
+
+            <!-- 영상 영역 -->
+            <div class="media_view">
+
+                <div class="media_row"></div>
+                <div class="media_row"></div>
+
+            </div>
+
+            <!-- 영상 목록 -->
+            <div class="media_source">
+
+                <!-- 자체 콘텐츠 8개 -->
+                <a class="media_card" data-category="contents" data-video-id="tOoCZYY2uCI">
+                    <img src="" alt="">
+                </a>
+
+                <a class="media_card" data-category="contents" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="contents" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="contents" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="contents" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="contents" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="contents" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="contents" data-video-id="">
+                    <img src="" alt="">
+                </a>
+
+                <!-- 뮤직비디오 8개 -->
+                <a class="media_card" data-category="music" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="music" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="music" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="music" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="music" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="music" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="music" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="music" data-video-id="">
+                    <img src="" alt="">
+                </a>
+
+                <!-- 외부 프로그램 8개 -->
+                <a class="media_card" data-category="program" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="program" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="program" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="program" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="program" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="program" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="program" data-video-id="">
+                    <img src="" alt="">
+                </a>
+                <a class="media_card" data-category="program" data-video-id="">
+                    <img src="" alt="">
+                </a>
+
+            </div>
+
         </section>
 
+        <!-- footer -->
+        <footer class="footer">
+
+            <p class="copyright">
+                TWS Official Website Redesign © 2026. Personal Project.
+            </p>
+
+            <div class="sns">
+
+                <a href="#">
+                    <img src="img/페이스북 로고.png" alt="Facebook">
+                </a>
+
+                <a href="#">
+                    <img src="img/유튜브 로고.png" alt="YouTube">
+                </a>
+
+                <a href="#">
+                    <img src="img/인스타 로고.png" alt="Instagram">
+                </a>
+
+                <a href="#">
+                    <img src="img/위버스 로고.png" alt="Weverse">
+                </a>
+
+                <a href="#">
+                    <img src="img/틱톡 로고.png" alt="TikTok">
+                </a>
+
+                <a href="#">
+                    <img src="img/X 로고.png" alt="X">
+                </a>
+
+            </div>
+
+        </footer>
     </main>
 
     <script src="pc.js"></script>
