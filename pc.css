@@ -353,6 +353,7 @@ img {
 
 .member_info {
     width: 100%;
+    margin-top: -60px;
 }
 
 .member_logo {
@@ -384,14 +385,34 @@ img {
 }
 
 .member_sign {
-    width: 100%;
     margin-top: 8px;
 }
 
 .member_sign img {
-    width: 60%;
+    height: 45%;
+    right: 15%;
+    top: 50%;
     display: block;
-    opacity: 0.6;
+    opacity: 0.4;
+    position: absolute;
+}
+
+.member_sign1 img {
+    height: 25%;
+    right: 8%;
+    top: 68%;
+    display: block;
+    opacity: 0.4;
+    position: absolute;
+}
+
+.member_sign2 img {
+    height: 30%;
+    right: 10%;
+    top: 63%;
+    display: block;
+    opacity: 0.4;
+    position: absolute;
 }
 
 /* 앨범 */
@@ -638,10 +659,9 @@ img {
     transition: transform 0.1s linear;
 }
 
-/* 반응형 썸네일 크기 및 비율 설정 */
 .media_card {
-    width: 24vw;
-    height: 13.5vw;
+    width: 30vw;
+    height: 16.9vw;
     flex-shrink: 0;
     display: block;
     overflow: hidden;
@@ -779,7 +799,8 @@ img {
 
     /* 소개 */
     .about {
-        padding: 80px 12%;
+        padding-left: 12%;
+        padding-right: 12%;
     }
 
     .about_content {
@@ -839,7 +860,16 @@ img {
         height: auto;
     }
 
+
     /* 멤버 */
+    .members>h2 {
+        padding: 0 12%;
+    }
+
+    .members_title h2 {
+        left: 10%;
+    }
+
     .member_card.active {
         flex: 0 0 65vw;
         height: 38vw;
@@ -856,8 +886,13 @@ img {
 
     /* 앨범 */
     .album_head {
-        margin-left: 8%;
-        margin-right: 8%;
+        margin-left: 12%;
+        margin-right: 0;
+    }
+
+    .album_head h2 {
+        margin-left: 0;
+        padding-left: 0;
     }
 
     .album_card {
@@ -884,12 +919,14 @@ img {
 
     /* 미디어 */
     .media_head h2 {
-        padding: 0 8%;
+
+        padding-left: 12%;
+
     }
 
     .media_buttons {
-        padding: 0 8%;
-        gap: 1.2vw;
+        padding-left: 12%;
+
     }
 
     .media_buttons button {
@@ -897,6 +934,20 @@ img {
         font-size: 1.4vw;
     }
 
+    .media_card {
+        width: 36vw;
+        height: 20.3vw;
+        flex-shrink: 0;
+        display: block;
+        overflow: hidden;
+    }
+
+    .media_card img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+    }
 }
 
 @media screen and (max-width: 768px) {
@@ -939,10 +990,14 @@ img {
 
     .logo {
         width: 18vw;
+        margin-left: 8vw;
+        margin-top: 4vw;
     }
 
     .symbol {
         width: 12vw;
+        margin-right: 8vw;
+        margin-top: 4vw;
     }
 
     .menu nav {
@@ -1007,12 +1062,14 @@ img {
     /* 소개 */
     .about {
         width: 100%;
-        padding: 15vw 7%;
+        padding: 15vw 10%;
+
     }
 
     .about_title {
         gap: 2vw;
         margin-bottom: 6vw;
+
     }
 
     .about_title h2,
@@ -1101,7 +1158,7 @@ img {
 
     .members_title {
         font-size: 1.7rem;
-        margin: 0 7% 7vw;
+        margin: 0 10% 7vw;
         padding: 0;
     }
 
@@ -1227,6 +1284,7 @@ img {
 
     .member_info {
         width: 100%;
+        margin-top: 0.01vw;
     }
 
     .member_data p {
@@ -1241,8 +1299,8 @@ img {
     }
 
     .member_data span {
-        font-size: 1.8vw;
-        line-height: 1.3;
+        font-size: 2.6vw;
+        line-height: 1;
         font-weight: 400;
     }
 
@@ -1251,7 +1309,12 @@ img {
     }
 
     .member_sign img {
-        width: 60%;
+        height: 50px;
+        width: auto;
+        top: 70%;
+        position: absolute;
+        right: 15%;
+
     }
 
     /* 앨범 */
@@ -1265,6 +1328,7 @@ img {
     .album_head {
         width: 86%;
         margin: 0 auto 8vw;
+        margin-left: 10vw;
         display: flex;
         align-items: center;
         gap: 5vw;
@@ -1365,7 +1429,7 @@ img {
         font-size: 14px;
         font-weight: 700;
         line-height: 1.1;
-        margin: 2px 0 0;
+
     }
 
     /* 미디어 */
@@ -1377,6 +1441,7 @@ img {
     .media_head h2 {
         font-size: 1.7rem;
         margin: 0 0 7vw;
+        margin-left: 3vw;
         padding: 0 7%;
     }
 
@@ -1386,6 +1451,7 @@ img {
         gap: 2vw;
         padding: 0 7%;
         margin-bottom: 5vw;
+        margin-left: 3vw;
     }
 
     .media_buttons button {
@@ -1407,7 +1473,7 @@ img {
     /* 모바일 썸네일 크기 */
     .media_card {
         width: 49vw;
-        height: 27.5625vw;
+        height: 27vw;
         flex: 0 0 49vw;
     }
 
@@ -1418,23 +1484,22 @@ img {
         object-fit: cover;
     }
 
+
     /* 푸터 */
     .footer {
         width: 100%;
-        padding: 25px 7%;
+        padding: 10px 4vw;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 16px;
+        gap: 7px;
     }
 
     .sns {
         order: 1;
         width: 100%;
         display: flex;
-        justify-content: center;
+        justify-content: flex-end;
         align-items: center;
         gap: 4vw;
     }
@@ -1458,8 +1523,7 @@ img {
         margin: 0;
         font-size: 11px;
         line-height: 1.5;
-        text-align: center;
+        text-align: right;
         color: #0145D8;
     }
-
 }
