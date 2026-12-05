@@ -365,8 +365,7 @@ function showMedia(category) {
             img.src =
                 "https://img.youtube.com/vi/" +
                 videoId +
-                "/hqdefault.jpg";
-
+                "/maxresdefault.jpg";
             img.alt = "TWS 영상 썸네일";
         }
 
